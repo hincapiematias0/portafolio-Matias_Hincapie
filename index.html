@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio | Matias Hincapie</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+        color: #fff;
+        overflow-x: hidden;
+        background: #2a003f; /* morado oscuro */
+    }
+
+    /* ===== Fondo dinámico ===== */
+    .fondo-animado {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(270deg, #2a003f, #3a004f, #20002a, #40004d);
+        background-size: 800% 800%;
+        animation: movimientoFondo 15s ease infinite;
+        z-index: -1;
+    }
+    @keyframes movimientoFondo {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* ===== Header ===== */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 50px;
+        backdrop-filter: blur(15px);
+        background: rgba(40,0,60,0.4);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        z-index: 1000;
+    }
+    header h1 {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #ff9ecf; /* rosado claro */
+    }
+
+    nav a {
+        margin: 0 15px;
+        color: #fff;
+        font-weight: 500;
+        position: relative;
+        text-decoration: none;
+        transition: color 0.3s ease, transform 0.3s ease;
+    }
+    nav a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 3px;
+        left: 0;
+        bottom: -8px;
+        background: linear-gradient(90deg, #ff9ecf, #ffb6d5, #ff9ecf);
+        background-size: 200% 200%;
+        animation: moverGradiente 3s linear infinite;
+        transition: width 0.4s ease;
+        border-radius: 3px;
+    }
+    nav a:hover {
+        color: #ff9ecf;
+        transform: translateY(-3px);
+        text-shadow: 0 0 8px #ff9ecf;
+    }
+    nav a:hover::after {
+        width: 100%;
+    }
+    nav a.activo {
+        color: #ff9ecf;
+    }
+    nav a.activo::after {
+        width: 100%;
+    }
+
+    @keyframes moverGradiente {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* ===== Hero ===== */
+    .seccion-inicio {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 20px;
+        position: relative;
+    }
+    .foto-perfil {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid #ff9ecf;
+        margin-bottom: 20px;
+        animation: rotarBorde 8s linear infinite;
+    }
+    .foto-perfil img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    @keyframes rotarBorde {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    .seccion-inicio h2 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+    .seccion-inicio p {
+        max-width: 600px;
+        font-size: 1.2rem;
+        color: #ccc;
+        margin-bottom: 30px;
+    }
+
+    /* ===== Botón ===== */
+    .btn-contacto {
+        padding: 15px 35px;
+        background: transparent;
+        color: #ff9ecf;
+        border: 2px solid #ff9ecf;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: 0.4s;
+        position: relative;
+        overflow: hidden;
+    }
+    .btn-contacto::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: #ff9ecf;
+        transform: translateX(-100%);
+        transition: 0.4s;
+        z-index: -1;
+    }
+    .btn-contacto:hover::before {
+        transform: translateX(0);
+    }
+    .btn-contacto:hover {
+        color: #fff;
+    }
+
+    section {
+        padding: 100px 10%;
+        text-align: center;
+        position: relative;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+    }
+    section.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        color: #ff9ecf;
+    }
+    .contenido {
+        max-width: 900px;
+        margin: 0 auto;
+        color: #ccc;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    /* ===== Habilidades ===== */
+    .habilidades {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-top: 40px;
+    }
+    .habilidad {
+        flex: 1 1 200px;
+        padding: 25px;
+        background: rgba(255,255,255,0.03);
+        border-radius: 20px;
+        transition: transform 0.4s ease, background 0.4s ease;
+    }
+    .habilidad:hover {
+        transform: translateY(-10px);
+        background: rgba(255,158,207,0.1);
+    }
+    .habilidad h3 {
+        margin-bottom: 10px;
+        color: #ff9ecf;
+    }
+
+    /* ===== Redes sociales ===== */
+    .redes {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    .redes a {
+        color: #fff;
+        font-size: 1.5rem;
+        transition: color 0.3s ease;
+    }
+    .redes a:hover {
+        color: #ff9ecf;
+    }
+
+    footer {
+        background: rgba(30,0,50,0.9);
+        padding: 25px;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #aaa;
+        margin-top: 50px;
+    }
+    .footer-redes {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+    .footer-redes a {
+        color: #fff;
+        font-size: 1.3rem;
+        transition: color 0.3s ease;
+    }
+    .footer-redes a:hover {
+        color: #ff9ecf;
+    }
+
+    /* ===== Partículas ===== */
+    .particula {
+        position: absolute;
+        background: rgba(255,158,207,0.3);
+        border-radius: 50%;
+        animation: flotar 12s linear infinite;
+    }
+    @keyframes flotar {
+        from { transform: translateY(0) translateX(0); opacity: 0.6; }
+        to { transform: translateY(-120vh) translateX(50px); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="fondo-animado"></div>
+
+<header>
+    <h1>Matias Hincapie</h1>
+    <nav>
+        <a href="#historia">Historia</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<section class="seccion-inicio">
+    <div class="foto-perfil">
+        <img src="foto_personal.jpg" alt="Foto de Matias Hincapie">
+    </div>
+    <h2>Hola, soy Matias Hincapie</h2>
+    <p>Programador en fase terminal de estudio técnico, con ganas de desarrollar cosas muy importantes y de ser Ingeniero en Sistemas.</p>
+</section>
+
+<section id="historia">
+    <h2>Mi Historia</h2>
+    <p class="contenido">
+        Me apasionó la programación al ver como mis primos lo hacian y desde eso me he esforzado en hacerlo muy bien,
+        he superado obstáculos, he cumplido metas y voy por mucho más, quiero vivir de esto que me apasiona y gusta,
+        especializarme en bases de datos que es lo que mas me atrae y seguir siendo perseverante y valioso.
+    </p>
+</section>
+
+<section id="experiencia">
+    <h2>Experiencia</h2>
+    <p class="contenido">
+        Actualmente estoy estudiando en la Institución Educativa Asamblea Departamental. He trabajado en proyectos web dinámicos y actualmente desarrollo mi proyecto personal llamado <strong>!Armalo Tú¡</strong>. 
+        He liderado grupos de programacion en mi institución educativa, logrando cautivar a mas personas y crecer mi talento de liderazgo nato.
+    </p>
+</section>
+
+<section id="habilidades">
+    <h2>Habilidades</h2>
+    <div class="habilidades">
+        <div class="habilidad"><h3>HTML5</h3><p>Estructuras semánticas optimizadas.</p></div>
+        <div class="habilidad"><h3>CSS3</h3><p>Diseños responsivos y animaciones.</p></div>
+        <div class="habilidad"><h3>JavaScript</h3><p>Lógica avanzada e interactividad.</p></div>
+        <div class="habilidad"><h3>MySQL</h3><p>Gestión de datos eficiente y segura.</p></div>
+        <div class="habilidad"><h3>Liderazgo</h3><p>Gestión de proyectos y equipos.</p></div>
+        <div class="habilidad"><h3>Comunicación</h3><p>Trabajo en equipo y claridad de ideas.</p></div>
+    </div>
+</section>
+
+<section id="hobbies">
+    <h2>Hobbies y Pasatiempos</h2>
+    <p class="contenido">
+        Me gusta mucho cantar, soy un artista en proceso y escribo mis propias canciones, tengo un talento desde muy pequeño para eso, jugar fútbol es una habilidad increible que tengo,
+        cocinar me encanta desde los 7 años que mi madre me enseñó. 
+    </p>
+</section>
+
+<section id="contacto">
+    <h2>Contacto</h2>
+    <p class="contenido">¿Tienes una idea increíble? ¡Construyámosla juntos!</p>
+    <a href="mailto:hincapiematias0@gmail.com"><button class="btn-contacto">Hablemos Ahora</button></a>
+</section>
+
+<footer>
+    &copy; 2025 - Matias Hincapie | Todos los derechos reservados.
+    <div class="footer-redes">
+        <a href="https://github.com/hincapiematias0/portafolio-Matias_Hincapie"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/matihincapie_"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@matiashincapie_"><i class="fab fa-tiktok"></i></a>
+    </div>
+</footer>
+
+<script>
+    // Partículas dinámicas
+    const fondo = document.querySelector('.fondo-animado');
+    for (let i = 0; i < 20; i++) {
+        const particula = document.createElement('div');
+        particula.classList.add('particula');
+        const size = Math.random() * 15 + 5;
+        particula.style.width = `${size}px`;
+        particula.style.height = `${size}px`;
+        particula.style.left = `${Math.random() * 100}%`;
+        particula.style.top = `${Math.random() * 100}%`;
+        particula.style.animationDuration = `${Math.random() * 10 + 10}s`;
+        fondo.appendChild(particula);
+    }
+
+    // Scroll activo
+    const secciones = document.querySelectorAll("section");
+    const enlaces = document.querySelectorAll("nav a");
+
+    window.addEventListener("scroll", () => {
+        let actual = "";
+        secciones.forEach(seccion => {
+            const top = window.scrollY;
+            const offset = seccion.offsetTop - 100;
+            const height = seccion.offsetHeight;
+            if (top >= offset && top < offset + height) {
+                actual = seccion.getAttribute("id");
+            }
+        });
+
+        enlaces.forEach(link => {
+            link.classList.remove("activo");
+            if (link.getAttribute("href") === `#${actual}`) {
+                link.classList.add("activo");
+            }
+        });
+    });
+
+    // Animación al hacer scroll
+    const observer = new IntersectionObserver((entradas) => {
+        entradas.forEach(entrada => {
+            if (entrada.isIntersecting) {
+                entrada.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
